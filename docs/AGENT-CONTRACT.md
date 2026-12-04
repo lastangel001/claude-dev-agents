@@ -144,7 +144,9 @@ file (`docs/requirements/<slug>.md` unless `docs/PIPELINE.md` names another path
 chain: a builder's report names the test that proves each `AC-N`, `qa-expert` cites the ids in
 strategy and matrix rows, a reviewer names the criterion a diff contradicts. `Status: Draft`
 blocks a builder (`BLOCKED`), the same way an ADR with `Status: Proposed` does. Below `standard`
-there is no file and the brief carries the requirements, as before.
+there is no file and the brief carries the requirements, as before. A project that keeps
+requirements in OpenSpec names `openspec/changes/<name>/` in `docs/PIPELINE.md` instead: agents
+read it, cite `Requirement: <name> / Scenario: <name>` in place of `AC-N`, and never write there.
 
 ## Adding an agent
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 # pipeline-signals.ps1 — print the repository signals pipeline-init reads
 # (memory files, stack manifests, CI, review process, reversibility, tests,
-# tracker prefixes, docs dirs) as plain text.
+# tracker prefixes, docs dirs, spec tooling) as plain text.
 #
 # Usage: pipeline-signals.ps1 [repo-root]
 #   repo-root defaults to `git rev-parse --show-toplevel`, then to the cwd.
@@ -307,10 +307,47 @@ Write-ListLines 'tracker-prefix' $trackerLines
 # ---------------------------------------------------------------------------
 Add-Line '## docs'
 $docsDirs = @()
-foreach ($d in @('docs/adr', 'docs/qa', 'docs/backlog', 'docs/architecture', 'docs/decisions')) {
+foreach ($d in @('docs/adr', 'docs/qa', 'docs/backlog', 'docs/architecture', 'docs/decisions', 'docs/requirements')) {
     if (Test-RootDir $d) { $docsDirs += $d }
 }
 Write-ListLines 'docs-dir' (Sort-Ordinal $docsDirs)
+
+# ---------------------------------------------------------------------------
+# specs: an OpenSpec tree (openspec/specs/<domain>/spec.md, openspec/changes/<name>/,
+# finished changes under openspec/changes/archive/). Only directory names are
+# read; the openspec CLI is never called.
+Add-Line '## specs'
+if ((Test-RootDir 'openspec/specs') -or (Test-RootDir 'openspec/changes')) {
+    Add-Line 'openspec-dir: present'
+} else {
+    Add-Line 'openspec-dir: absent'
+}
+function Get-RealSubdirs {
+    param([string]$Rel)
+    $r = @()
+    $subs = @()
+    try { $subs = [System.IO.Directory]::GetDirectories((Join-Path $Root $Rel)) } catch { $subs = @() }
+    foreach ($d in $subs) {
+        $attr = [System.IO.File]::GetAttributes($d)
+        if (($attr -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) { continue }
+        $r += $d
+    }
+    return , $r
+}
+$specN = 0
+if (Test-RootDir 'openspec/specs') {
+    foreach ($d in (Get-RealSubdirs 'openspec/specs')) {
+        if (Test-Path -LiteralPath (Join-Path $d 'spec.md') -PathType Leaf) { $specN++ }
+    }
+}
+Add-Line "openspec-specs: $specN"
+$changeN = 0
+if (Test-RootDir 'openspec/changes') {
+    foreach ($d in (Get-RealSubdirs 'openspec/changes')) {
+        if ([System.IO.Path]::GetFileName($d) -cne 'archive') { $changeN++ }
+    }
+}
+Add-Line "openspec-changes: $changeN"
 
 # ---------------------------------------------------------------------------
 # write: LF only, exactly one trailing newline, no BOM

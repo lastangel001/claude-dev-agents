@@ -77,6 +77,19 @@ moves that stage into the main loop.
 | Environment spec | {{env_path}} |
 | Backlog | {{backlog_path}} |
 
+## Requirements source
+
+<!-- Keep this section only when the project keeps requirements in OpenSpec; otherwise delete it:
+     the default (docs/requirements/<slug>.md with AC-N criteria) needs no note. -->
+
+- Requirements of a task live in `openspec/changes/<name>/` (`proposal.md`, delta specs under
+  `specs/`, `design.md` and `tasks.md` when present). No `docs/requirements/` file is written.
+- Where an agent's defaults say `AC-N`, cite `Requirement: <name> / Scenario: <name>` from the
+  delta spec. Current behaviour of the system: `openspec/specs/<domain>/spec.md`.
+- A change has no `Status:` line: approval at Gate 1 makes it approved, and the brief says so.
+- Read-only for every agent: nothing is written under `openspec/`, the `openspec` CLI is not
+  called. A change's `design.md` does not replace an ADR for a one-way door.
+
 ## Project rules for agents
 
 <!-- One subsection per ACTIVE agent (the table above). Every agent's contract reads this file

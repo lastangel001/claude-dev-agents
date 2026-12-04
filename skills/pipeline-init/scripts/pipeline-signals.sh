@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # pipeline-signals.sh — print the repository signals pipeline-init reads
 # (memory files, stack manifests, CI, review process, reversibility, tests,
-# tracker prefixes, docs dirs) as plain text.
+# tracker prefixes, docs dirs, spec tooling) as plain text.
 #
 # Usage: pipeline-signals.sh [repo-root]
 #   repo-root defaults to `git rev-parse --show-toplevel`, then to the cwd.
@@ -210,6 +210,27 @@ fi
 
 # ---------------------------------------------------------------------------
 echo "## docs"
-for d in docs/adr docs/qa docs/backlog docs/architecture docs/decisions; do
+for d in docs/adr docs/qa docs/backlog docs/architecture docs/decisions docs/requirements; do
   if [ -d "$d" ]; then echo "$d"; fi
 done | sort | list_or_none docs-dir
+
+# ---------------------------------------------------------------------------
+# specs: an OpenSpec tree (openspec/specs/<domain>/spec.md, openspec/changes/<name>/,
+# finished changes under openspec/changes/archive/). Only directory names are
+# read; the openspec CLI is never called.
+echo "## specs"
+if [ -d openspec/specs ] || [ -d openspec/changes ]; then
+  echo "openspec-dir: present"
+else
+  echo "openspec-dir: absent"
+fi
+SPEC_N=0
+if [ -d openspec/specs ]; then
+  SPEC_N="$(find openspec/specs -mindepth 2 -maxdepth 2 -type f -name spec.md -print | wc -l | tr -d ' \t')"
+fi
+echo "openspec-specs: ${SPEC_N:-0}"
+CHANGE_N=0
+if [ -d openspec/changes ]; then
+  CHANGE_N="$(find openspec/changes -mindepth 1 -maxdepth 1 -type d ! -name archive -print | wc -l | tr -d ' \t')"
+fi
+echo "openspec-changes: ${CHANGE_N:-0}"

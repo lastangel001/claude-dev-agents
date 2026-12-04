@@ -73,7 +73,8 @@ compare_tree() {
 }
 
 # Synthetic fixture: GitLab CI jobs (reserved keys and hidden templates
-# skipped, extends: jobs kept) and pip-compile lockfiles (--hash= outputs).
+# skipped, extends: jobs kept), pip-compile lockfiles (--hash= outputs) and an
+# OpenSpec tree (two specs, one active change, one archived change).
 FIX_DIR="${TMP}/fixture"
 mkdir -p "$FIX_DIR/.github/workflows"
 cat > "$FIX_DIR/.gitlab-ci.yml" <<'EOF'
@@ -123,6 +124,20 @@ example-test-lib==2.0.0 \
     --hash=sha256:def
 EOF
 
+mkdir -p "$FIX_DIR/openspec/specs/billing" "$FIX_DIR/openspec/specs/notifications" \
+  "$FIX_DIR/openspec/specs/drafts" \
+  "$FIX_DIR/openspec/changes/add-invoice-export/specs/billing" \
+  "$FIX_DIR/openspec/changes/archive/2026-01-15-rename-plans" \
+  "$FIX_DIR/docs/requirements"
+echo "# Billing" > "$FIX_DIR/openspec/specs/billing/spec.md"
+echo "# Notifications" > "$FIX_DIR/openspec/specs/notifications/spec.md"
+echo "not a spec" > "$FIX_DIR/openspec/specs/README.md"
+echo "notes" > "$FIX_DIR/openspec/specs/drafts/notes.md"
+echo "# Proposal" > "$FIX_DIR/openspec/changes/add-invoice-export/proposal.md"
+echo "# Delta for Billing" > "$FIX_DIR/openspec/changes/add-invoice-export/specs/billing/spec.md"
+echo "# Proposal" > "$FIX_DIR/openspec/changes/archive/2026-01-15-rename-plans/proposal.md"
+echo "# Requirements" > "$FIX_DIR/docs/requirements/add-invoice-export.md"
+
 compare_tree repo    "$REPO_ROOT"
 compare_tree empty   "$EMPTY_DIR"
 compare_tree fixture "$FIX_DIR"
@@ -151,6 +166,14 @@ if grep -qx 'lockfile: requirements.txt' "${TMP}/fixture.sh.norm"; then
   fail "fixture: requirements.txt without hashes reported as lockfile"
 fi
 pass "fixture: requirements*.lock with --hash= are lockfiles, requirements.txt stays a manifest"
+
+# fixture: OpenSpec tree is seen; only <domain>/spec.md counts as a spec and
+# the archive directory is not an active change
+grep -qx 'openspec-dir: present' "${TMP}/fixture.sh.norm" || fail "fixture: missing openspec-dir: present"
+grep -qx 'openspec-specs: 2'     "${TMP}/fixture.sh.norm" || fail "fixture: expected openspec-specs: 2"
+grep -qx 'openspec-changes: 1'   "${TMP}/fixture.sh.norm" || fail "fixture: expected openspec-changes: 1"
+grep -qx 'docs-dir: docs/requirements' "${TMP}/fixture.sh.norm" || fail "fixture: missing docs-dir: docs/requirements"
+pass "fixture: openspec tree counted (2 specs, 1 active change, archive skipped), docs/requirements listed"
 
 # The empty tree must degrade fully: no path may be reported there.
 if grep -Ev '^(#|repo: |[a-z-]+: (none|absent|0)$)' "${TMP}/empty.sh.norm" | grep -q .; then

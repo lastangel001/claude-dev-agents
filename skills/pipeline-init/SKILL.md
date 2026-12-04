@@ -54,7 +54,35 @@ What the signals mean for the stage mask (defaults, to confirm in Phase 2):
 | `ci-job` lines | the delivery checklist includes «CI green»; `devops-engineer` is the owner of CI changes |
 | `codeowners` or `pr-template` present | a human reviews PRs: Gate 2 output is written for that reviewer |
 | `test-dir` absent | stage 4 runs on the first `feature` at `standard`; coverage stage waits until tests exist |
-| `tracker-prefix` found | Clarify ends with a ticket reference in the requirements |
+| `tracker-prefix` found | Clarify ends with a ticket reference in the requirements; the requirements file is named by the ticket id |
+| `openspec-dir: present` | the project already keeps requirements in OpenSpec: the requirements path is `openspec/changes/<name>/`, read-only for the pipeline (see below) |
+
+### A project that uses OpenSpec
+
+When `openspec-dir` is present, the project writes its requirements with OpenSpec's own commands,
+and a second requirements file would be a second truth. Propose this in the card and confirm it
+with the user, who knows whether the tree is alive or abandoned (`openspec-changes: 0` with a
+non-zero `openspec-specs` and no recent commits there is a hint, not a verdict):
+
+- **Requirements path** in `docs/PIPELINE.md`: `openspec/changes/<name>/`. Clarify does not write
+  `docs/requirements/<slug>.md`; it checks that the change folder exists and is complete
+  (`proposal.md`, the delta specs under `specs/`, `design.md` and `tasks.md` when the change has
+  them) and shows it at Gate 1. A task with no change folder stops at Clarify: the user creates
+  it with OpenSpec, or agrees to a plain requirements file for this task.
+- **What plays the part of `AC-N`.** OpenSpec criteria are `### Requirement: <name>` with
+  `#### Scenario: <name>` blocks in GIVEN / WHEN / THEN form, inside `## ADDED`, `## MODIFIED` and
+  `## REMOVED Requirements`. Agents cite `Requirement: <name> / Scenario: <name>` wherever their
+  defaults say `AC-N`. The current behaviour of the system is in `openspec/specs/<domain>/spec.md`;
+  reviewers read it for context.
+- **Status.** An OpenSpec change has no `Status:` line. Approval at Gate 1 is what makes it
+  approved; the main loop says so in every brief, and the `Draft` rule does not apply.
+- **Read-only.** No agent of this pipeline writes under `openspec/` or calls the `openspec` CLI:
+  proposing, syncing and archiving a change stay with OpenSpec's own commands, run by the user or
+  the main loop on request. `design.md` of a change does not replace an ADR for a one-way door.
+
+Write these four points into `## Requirements source` of `docs/PIPELINE.md` (the template has the
+section; delete it when the project does not use OpenSpec). The layout above is the one OpenSpec
+documents for its 2.x line; if the tree looks different, describe what is there and ask.
 
 ## Phase 2 — ask
 
@@ -84,6 +112,7 @@ What I will set up
   Active agents:    <builder, reviewer, ... matched to the stack>
   Not active here:  <agents the masks name but this stack does not use> — why
   One-way doors:    <answer 2>
+  Requirements:     docs/requirements/<slug>.md | openspec/changes/<name>/ (read-only)
   Mode:             <answer 3>
   Mandatory stages: <the rows that differ from the skeleton defaults>
   Files:            docs/PIPELINE.md (new|update), CLAUDE.md (block appended|updated)

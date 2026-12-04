@@ -75,6 +75,11 @@ it also survives a context compaction that a conversation does not.
 - **Status.** `Draft` until Gate 1 is approved and no blocking question is open; `Approved` after;
   `Delivered` at Gate 2. A builder briefed with a `Draft` file ends with `BLOCKED`. A change of
   scope after Gate 1 is an edit of the file shown to the user, never a silent drift in a brief.
+- **Another source.** A project that already keeps requirements in a spec tool says so in
+  `docs/PIPELINE.md` (`## Requirements source`), and the pipeline then reads that source instead
+  of writing its own file. `pipeline-init` proposes this when it finds an OpenSpec tree
+  (`openspec/changes/<name>/`): the criteria are cited by requirement and scenario name instead
+  of `AC-N`, and no agent writes there.
 - **Afterwards.** The file stays where it is as the record of what was asked. It is not merged
   into a description of the whole system and nothing keeps it in sync with later tasks: a later
   task that changes the same behaviour writes its own file and says which earlier one it revises.

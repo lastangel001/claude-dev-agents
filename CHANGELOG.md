@@ -5,6 +5,28 @@ All notable changes to this project are documented here. Format loosely follows
 
 ## [Unreleased]
 
+## [1.37.0] — 2026-12-04
+
+### Added
+- **`pipeline-init` recognises a project that keeps requirements in OpenSpec.** The signals scan
+  prints a new `## specs` section: `openspec-dir` (present when `openspec/specs` or
+  `openspec/changes` exists), `openspec-specs` (domains with a `spec.md`) and `openspec-changes`
+  (change folders outside `archive`). When the tree is there, the skill proposes
+  `openspec/changes/<name>/` as the requirements path and writes a `## Requirements source`
+  section into `docs/PIPELINE.md`: no second requirements file, criteria cited as
+  `Requirement: <name> / Scenario: <name>` in place of `AC-N`, approval at Gate 1 instead of a
+  `Status:` line. The tree is read-only for every agent and the `openspec` CLI is never called,
+  so nothing here depends on OpenSpec being installed. The layout is taken from OpenSpec's 2.x
+  documentation and checked on a synthetic fixture only, not on a live OpenSpec project.
+
+### Changed
+- `pipeline-signals.sh` / `.ps1`: `docs-dir` also lists `docs/requirements`. A project set up
+  before this release shows the new `## specs` lines as a signals difference on the next
+  `/pipeline-init` run; with no OpenSpec tree they read `absent` / `0` and imply no change.
+- `test/pipeline-signals-parity.sh`: the fixture gains an OpenSpec tree and asserts the counts.
+- `references/stages.md`, `docs/AGENT-CONTRACT.md`, `templates/PIPELINE.md`: the requirements
+  source may be another system named in `docs/PIPELINE.md`.
+
 ## [1.36.0] — 2026-12-04
 
 ### Added

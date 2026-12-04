@@ -1,6 +1,6 @@
 # claude-dev-agents
 
-![version](https://img.shields.io/badge/version-1.36.0-blue)
+![version](https://img.shields.io/badge/version-1.37.0-blue)
 
 Curated [Claude Code](https://claude.com/claude-code) **subagents** and **skills** for software development — a language-agnostic systems architect plus strictly-typed, tested, idiomatic PHP and Python builders with built-in reviewers, a front-end reviewer for JavaScript/TypeScript and Vue, language-agnostic review roles for cross-service contracts and for verifying findings before they reach the author, and a QA pair: a coverage strategist/auditor and a Playwright E2E builder.
 
@@ -185,7 +185,10 @@ decisions taken and acceptance criteria with stable ids (`### AC-N` with GIVEN /
 The builder's report names the test that proves each `AC-N`, `qa-expert` cites the ids in the
 strategy and the coverage matrix, a reviewer names the criterion a diff contradicts. A file with
 `Status: Draft` blocks a builder. Smaller tasks carry the requirements in the brief and write no
-file.
+file. In a project that already uses [OpenSpec](https://openspec.dev/), `pipeline-init` sees the
+`openspec/` tree and points the pipeline at `openspec/changes/<name>/` instead: agents read the
+change and cite its requirements and scenarios, never write there and never call the `openspec`
+CLI, so the agents carry no dependency on it.
 
 A subagent cannot ask a question and wait, so when it cannot deliver the result it ends with one
 of three **terminal states** on the first line: `NEEDS_INPUT` (a fact only you have would change
