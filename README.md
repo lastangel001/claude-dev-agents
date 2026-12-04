@@ -1,6 +1,6 @@
 # claude-dev-agents
 
-![version](https://img.shields.io/badge/version-1.35.0-blue)
+![version](https://img.shields.io/badge/version-1.36.0-blue)
 
 Curated [Claude Code](https://claude.com/claude-code) **subagents** and **skills** for software development — a language-agnostic systems architect plus strictly-typed, tested, idiomatic PHP and Python builders with built-in reviewers, a front-end reviewer for JavaScript/TypeScript and Vue, language-agnostic review roles for cross-service contracts and for verifying findings before they reach the author, and a QA pair: a coverage strategist/auditor and a Playwright E2E builder.
 
@@ -179,6 +179,14 @@ the project's `docs/PIPELINE.md` (written by `pipeline-init`) and its own subsec
 `## Project rules for agents` before its defaults: a subagent sees neither the conversation nor
 the project's `CLAUDE.md`, so that file is the one place project rules reach it.
 
+The task itself reaches a subagent the same way, through a file. At task size `standard` and
+`large` the Clarify stage writes `docs/requirements/<slug>.md`: deliverables, out of scope,
+decisions taken and acceptance criteria with stable ids (`### AC-N` with GIVEN / WHEN / THEN).
+The builder's report names the test that proves each `AC-N`, `qa-expert` cites the ids in the
+strategy and the coverage matrix, a reviewer names the criterion a diff contradicts. A file with
+`Status: Draft` blocks a builder. Smaller tasks carry the requirements in the brief and write no
+file.
+
 A subagent cannot ask a question and wait, so when it cannot deliver the result it ends with one
 of three **terminal states** on the first line: `NEEDS_INPUT` (a fact only you have would change
 the result; the questions follow, each with the result it leads to), `BLOCKED` (a precondition
@@ -197,7 +205,8 @@ then on every session states the task's operation and size, follows the matching
 which agents it will spawn, and stops at the two gates. The universal skeleton (stage order, owners,
 default masks, gates, autonomy modes) lives in the skill's `references/stages.md`; the project
 file holds only what differs. Re-running on a project that has a pipeline file diffs the signals
-and patches the file.
+and patches the file. The skill also ships the template of the requirements file
+(`templates/REQUIREMENTS.md`) that Clarify fills for `standard` and `large` tasks.
 
 To be reminded in repositories that have code but no pipeline yet, add the optional SessionStart
 hook to `~/.claude/settings.json` (nothing is installed automatically):

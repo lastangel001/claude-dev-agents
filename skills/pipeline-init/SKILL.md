@@ -111,7 +111,10 @@ Never commit. End with the two paths and the one-line summary of the mode and th
 
 Every session loads the CLAUDE.md block, which names the active agents and points at
 `docs/PIPELINE.md`. At the start of a task the main loop states the operation and size in one line,
-reads the matching row, announces the active set, and runs the stages. Every agent's `## Input`
+reads the matching row, announces the active set, and runs the stages. At `standard` and `large`
+Clarify ends with the requirements file (`templates/REQUIREMENTS.md`, default path
+`docs/requirements/<slug>.md`), and its path goes into the brief of every later stage. Every
+agent's `## Input`
 contract makes it read `docs/PIPELINE.md` and its own subsection of `## Project rules for agents`
 before its defaults; the main loop also pastes that subsection into the brief, because a subagent
 reads neither the conversation nor the project's `CLAUDE.md`. Gate 2 runs the «Before delivery» list.
@@ -129,5 +132,6 @@ has its pipeline.
 |---|---|
 | The stage skeleton, default masks, gates, autonomy modes, security triggers, delivery checklist | [references/stages.md](references/stages.md) |
 | The file to fill | [templates/PIPELINE.md](templates/PIPELINE.md) |
+| The requirements file Clarify writes at `standard` and `large` | [templates/REQUIREMENTS.md](templates/REQUIREMENTS.md) |
 | The CLAUDE.md block | [templates/CLAUDE-block.md](templates/CLAUDE-block.md) |
 | What each agent needs on input and hands over | `docs/AGENT-CONTRACT.md` in claude-dev-agents |

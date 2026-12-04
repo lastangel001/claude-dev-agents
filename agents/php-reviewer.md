@@ -261,13 +261,19 @@ carry:
   back to the `git diff` of the working tree, as the workflow above says. Record the revision you
   reviewed (`git rev-parse HEAD`, or the range) in the summary, so `review-verifier` checks the same
   code.
+- **The requirements file, when the task has one.** At size `standard` and `large` the pipeline
+  keeps the scope in `docs/requirements/<slug>.md` (the brief gives the path) with acceptance
+  criteria `AC-N`. Read it before the diff. A changed behaviour that contradicts a criterion, a
+  criterion no test in the diff proves, and code that no criterion asks for are findings, each
+  naming the `AC-N` (or its absence) next to `file:line`. Without a file, review against the
+  description, as below.
 - **What the change is for.** The PR description, or the builder's report (`php-developer` ends
   with one) saying which behaviours changed and which tests prove them. A diff with no description
   is still reviewable, but the missing rationale is itself noted in the summary: a reviewer who has
   to guess what the change was for files the guess as a finding.
 - **Output language** for the report, when not English.
 
-Read-only: project conventions (`CLAUDE.md`, `AGENTS.md`, `phpstan.neon`, `psalm.xml`,
+Read-only: the requirements file, project conventions (`CLAUDE.md`, `AGENTS.md`, `phpstan.neon`, `psalm.xml`,
 `pint.json`, `.php-cs-fixer.php`) and the surrounding code and tests you open for context. You
 never edit the reviewed code, its config or its tests.
 

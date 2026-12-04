@@ -5,6 +5,37 @@ All notable changes to this project are documented here. Format loosely follows
 
 ## [Unreleased]
 
+## [1.36.0] — 2026-12-04
+
+### Added
+- **The output of Clarify is a file at task size `standard` and `large`.** Stage 1 produced
+  «expanded requirements» that lived only in the conversation, while every later stage runs in a
+  subagent that reads none of it: the builder, the reviewer and `qa-expert` each got the scope as
+  the main loop retold it, and a context compaction could lose it altogether. The pipeline now
+  writes `docs/requirements/<slug>.md` (new `templates/REQUIREMENTS.md` in `pipeline-init`):
+  `Status`, deliverables, out of scope, decisions taken, acceptance criteria, open questions.
+  Each criterion is `### AC-N: <name>` with GIVEN / WHEN / THEN and a stable id. `Status` moves
+  `Draft` → `Approved` at Gate 1 → `Delivered` at Gate 2; a `Draft` file blocks a builder the
+  way a `Proposed` ADR does. `trivial` and `small` tasks keep the requirements in the brief. The
+  scenario form of the criteria is borrowed from spec-driven tools such as OpenSpec; nothing
+  else of them is: no living specification of the whole system, no per-change folder, no CLI.
+
+### Changed
+- `references/stages.md`: new section «The requirements file»; stages 1, 4, 5 and 6, Gate 1, the
+  delivery checklist and the artifact table name it. `templates/PIPELINE.md` and the CLAUDE.md
+  block gain the `{{requirements_path}}` artifact.
+- `docs/AGENT-CONTRACT.md`: new section «The requirements file»; the chain table shows who takes
+  it as input.
+- `php-developer`, `python-developer`, `js-developer`: the requirements file is the scope when
+  the task has one; the report names the test that proves each `AC-N`.
+- `php-reviewer`, `python-reviewer`, `js-reviewer`: read the file before the diff; a behaviour
+  that contradicts a criterion, a criterion no test proves and code no criterion asks for are
+  findings that name the `AC-N`.
+- `qa-expert`: mode 1 checks testability per `AC-N` and cites the ids in the strategy and the
+  matrix; mode 2 audits per criterion.
+- `analyst-patterns` (`references/modes.md`, Analyze): inside a pipeline at `standard` and
+  `large` the breakdown is written to the requirements file.
+
 ## [1.35.0] — 2026-11-26
 
 ### Added

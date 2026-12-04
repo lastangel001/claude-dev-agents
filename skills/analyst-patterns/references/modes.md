@@ -72,6 +72,15 @@ mandatory, not optional.
 5. Name contradictions and risks explicitly — a contradiction between two stakeholders
    is a finding, not an embarrassment to smooth over.
 6. Deliver: structured breakdown + prioritized question list (see below).
+7. **Inside a pipeline, at task size `standard` or `large`, the breakdown is a file.** When
+   the project has `docs/PIPELINE.md`, write the result to its requirements path (default
+   `docs/requirements/<slug>.md`, template in the `pipeline-init` skill,
+   `templates/REQUIREMENTS.md`): deliverables, out of scope, decisions taken, acceptance
+   criteria, open questions. Each criterion is `### AC-N: <name>` with GIVEN (state), WHEN
+   (one action or event), THEN (what an outside observer can check); ids are never reused.
+   A THEN nobody can check from outside goes to the open questions, not into the criteria.
+   `Status: Draft` stays while a blocking question is open. Later stages cite the ids, so
+   an inferred criterion is marked as inferred in its name until the requester confirms it.
 
 ### 3. Draft-task — задачи в трекер
 

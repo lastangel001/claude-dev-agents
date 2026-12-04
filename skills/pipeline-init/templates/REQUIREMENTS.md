@@ -1,0 +1,50 @@
+# Requirements — {{title}}
+
+<!-- Written by the main loop at stage 1 (Clarify) for a task of size standard or large.
+     One file per task: docs/requirements/<slug>.md unless docs/PIPELINE.md names another path;
+     <slug> is the tracker id when the project has one, otherwise a short kebab-case name.
+     Language of the prose: the project's. Headings, `Status:` words, `AC-N` ids and the
+     GIVEN / WHEN / THEN keywords stay as written here: agents look them up. -->
+
+Status: Draft
+Task: {{tracker_id_or_none}}
+Operation and size: {{operation}}, {{size}}
+
+## Deliverables
+
+- {{what will exist or behave differently when the task is done, one line each}}
+
+## Out of scope
+
+- {{what a reader could expect here and will not get, and why}}
+
+## Decisions taken
+
+- {{a choice already made, so no later stage re-decides it: library, API shape, naming, ADR number}}
+
+## Acceptance criteria
+
+<!-- One criterion per observable behaviour. Ids are stable: a criterion that is dropped keeps
+     its number as «AC-3: withdrawn, <reason>», the next new one takes the next free number.
+     GIVEN is the state before, WHEN is one action or event, THEN is what an outside observer
+     can check. A THEN nobody can check from outside is not a criterion: rewrite it or move it
+     to Open questions. Error paths and limits get their own criteria. -->
+
+### AC-1: {{name}}
+
+- GIVEN {{state}}
+- WHEN {{action or event}}
+- THEN {{observable outcome}}
+
+### AC-2: {{name}}
+
+- GIVEN {{state}}
+- WHEN {{action or event}}
+- THEN {{observable outcome}}
+
+## Open questions
+
+<!-- A blocking question keeps Status at Draft. Each one names who answers it and which
+     criterion or deliverable changes with the answer. Delete the section when it is empty. -->
+
+- {{question}} — {{who answers}}; changes {{AC-N or deliverable}}

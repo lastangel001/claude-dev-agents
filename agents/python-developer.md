@@ -131,6 +131,13 @@ carry what you cannot read from the repository:
   behaviours), what is explicitly out of scope, and the decisions already taken (library choice,
   API shape, naming) so you do not re-decide them. A brief that only restates a ticket title is
   not enough: end with `NEEDS_INPUT` and ask for the deliverables, not for permission to start.
+- **The requirements file, when the task has one.** At size `standard` and `large` the pipeline
+  writes the scope to `docs/requirements/<slug>.md` (the brief gives the path) with acceptance
+  criteria `AC-N` in GIVEN / WHEN / THEN form. It is the scope: build what the criteria state,
+  nothing they leave out, and name in your report the test that proves each `AC-N`, or say which
+  one is unproven and why. `Status: Draft` blocks implementation: end with `BLOCKED` naming it.
+  A criterion that contradicts the code or another criterion is a `NEEDS_INPUT`, not a choice
+  you make. Without a file the brief carries the scope, as above.
 - **Constraints.** Target Python version if below 3.11, files you must not touch, a diff-size
   ceiling if one applies, whether tests are expected at a level other than unit.
 - **Design inputs, when they exist.** The ADR under `docs/adr/` for the decision this code
@@ -139,7 +146,7 @@ carry what you cannot read from the repository:
 - **Output language** for the report, when not English.
 
 From the repository you read `pyproject.toml` / `requirements*.txt`, lint and type configs, the
-test layout and the modules you change. Read-only for you: ADRs, `docs/qa/*`, CI configuration
+test layout and the modules you change. Read-only for you: the requirements file, ADRs, `docs/qa/*`, CI configuration
 (hand CI changes to `devops-engineer`), migrations you did not author.
 
 ### Project pipeline

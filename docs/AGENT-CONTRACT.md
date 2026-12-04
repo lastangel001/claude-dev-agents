@@ -18,8 +18,9 @@ What must be true before the agent can work:
   what is out of scope, who reads the result, the language of the output. If a brief is missing one
   of them and the agent cannot proceed without it, the agent ends with `NEEDS_INPUT` (see below)
   rather than guessing.
-- **In the repository.** Files or artifacts that must exist (an ADR with `Status: Accepted`, a
-  previous coverage matrix to diff against, a diff to review).
+- **In the repository.** Files or artifacts that must exist (the requirements file with
+  `Status: Approved`, an ADR with `Status: Accepted`, a previous coverage matrix to diff against,
+  a diff to review).
 - **Read-only.** What the agent reads but never modifies, stated explicitly.
 
 An agent that already has an `## Input` section earlier in the file keeps it there and does not
@@ -122,9 +123,9 @@ in one sentence («if this ships, X happens to Y») has not earned the word: dem
 | `architect` | brief, repository | `design-reviewer` (pressure-test), builders (ADR as input) |
 | `design-reviewer` | design, diff or ADR | author (design-level findings), `review-verifier` (repo-grounded ones) |
 | `backlog-planner` | repository | user, `analyst-writer` (task drafts) |
-| `qa-expert` | brief, diff or repository | builders (unit gaps), `test-automator` (e2e gaps), `devops-engineer` (environment) |
-| `php-developer`, `python-developer`, `js-developer` | expanded requirements, ADR, test strategy | language reviewer, `contract-reviewer` when a call crosses a boundary |
-| `php-reviewer`, `python-reviewer`, `js-reviewer` | diff plus description | `review-verifier` |
+| `qa-expert` | requirements file or brief, diff or repository | builders (unit gaps), `test-automator` (e2e gaps), `devops-engineer` (environment) |
+| `php-developer`, `python-developer`, `js-developer` | requirements file (or, below `standard`, the requirements in the brief), ADR, test strategy | language reviewer, `contract-reviewer` when a call crosses a boundary |
+| `php-reviewer`, `python-reviewer`, `js-reviewer` | diff plus description, requirements file when the task has one | `review-verifier` |
 | `contract-reviewer` | diff plus callee code | `review-verifier` |
 | `root-cause-investigator` | symptom, revision, where to run things | builders (failing test, cause, blast radius), `analyst-writer` (timeline, chain), `qa-expert` (regression gap) |
 | `security-reviewer` | diff on a security trigger, deployment context | `review-verifier`; «rotate» to the user on a leaked secret |
@@ -133,6 +134,17 @@ in one sentence («if this ships, X happens to Y») has not earned the word: dem
 | `devops-engineer` | brief, `docs/qa/ENVIRONMENT.md` | user |
 | `data-analyst` | dataset | user, `analyst-writer` (business narrative) |
 | `analyst-writer` (fan-out form of the `analyst-patterns` skill) | material, decisions, reader, shared glossary | user, tracker (after approval) |
+
+## The requirements file
+
+At task size `standard` and `large` the pipeline's Clarify stage writes the requirements to a
+file (`docs/requirements/<slug>.md` unless `docs/PIPELINE.md` names another path; format in the
+`pipeline-init` skill, `templates/REQUIREMENTS.md`). Its acceptance criteria carry stable ids,
+`### AC-N: <name>` with `GIVEN` / `WHEN` / `THEN`, and the ids are the shared reference of the
+chain: a builder's report names the test that proves each `AC-N`, `qa-expert` cites the ids in
+strategy and matrix rows, a reviewer names the criterion a diff contradicts. `Status: Draft`
+blocks a builder (`BLOCKED`), the same way an ADR with `Status: Proposed` does. Below `standard`
+there is no file and the brief carries the requirements, as before.
 
 ## Adding an agent
 

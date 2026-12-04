@@ -9,12 +9,12 @@ and when to stop and ask. `pipeline-init` fills the second part; this file is th
 | # | Stage | Owner | Input | Output | Mandatory when |
 |---|---|---|---|---|---|
 | 0 | Investigate | `root-cause-investigator` | symptom, revision, where to run things | cause with evidence chain, failing test as text, blast radius, refuted hypotheses | a `fix` whose cause is not obvious; a regression after a deploy; a flaky test |
-| 1 | Clarify | main loop (with `analyst-writer` skill, or the agent for a fan-out) | ticket, conversation | expanded requirements: deliverables, out of scope, decisions taken, open questions | always; open questions stop the pipeline here |
+| 1 | Clarify | main loop (with `analyst-writer` skill, or the agent for a fan-out) | ticket, conversation | expanded requirements: deliverables, out of scope, decisions taken, acceptance criteria, open questions; at `standard` and `large` written to the requirements file (below) | always; open questions stop the pipeline here |
 | 2 | Design | `architect` | requirements, repository | ADR or a short answer | a one-way door: data model, persistence engine, public API contract, service boundary, auth model |
 | 3 | Pressure-test | `design-reviewer` | the design, or the approach in a diff, or an old ADR | falsifiable findings, open questions | same one-way doors; any decision expensive to reverse |
-| 4 | Test strategy | `qa-expert` mode 1 | requirements, acceptance criteria | `docs/qa/TEST-STRATEGY.md`, matrix rows | a feature with more than one test level, or acceptance criteria that look untestable |
-| 5 | Implement | language builder (`php-developer`, `python-developer`, `js-developer`) or the main loop with the pattern skill | expanded requirements, Accepted ADR, test strategy | diff plus the report (what changed, which tests prove it, what ran) | always |
-| 6 | Code review | `php-reviewer`, `python-reviewer`, `js-reviewer` | diff plus description or builder report | findings with severity, `file:line`, claim, scenario | always, matched to the stack |
+| 4 | Test strategy | `qa-expert` mode 1 | the requirements file with its `AC-N` criteria | `docs/qa/TEST-STRATEGY.md`, matrix rows citing `AC-N` | a feature with more than one test level, or acceptance criteria that look untestable |
+| 5 | Implement | language builder (`php-developer`, `python-developer`, `js-developer`) or the main loop with the pattern skill | the requirements file (`Status: Approved`) or, below `standard`, the requirements in the brief; Accepted ADR; test strategy | diff plus the report (what changed, which test proves each `AC-N`, what ran) | always |
+| 6 | Code review | `php-reviewer`, `python-reviewer`, `js-reviewer` | diff plus description or builder report; the requirements file when the task has one | findings with severity, `file:line`, claim, scenario | always, matched to the stack |
 | 7 | Contract review | `contract-reviewer` | diff plus the callee's code | four gates per crossing call | the diff changes a call that leaves the module: service, SDK, HTTP/RPC, queue |
 | 8 | Security review | `security-reviewer` | diff | findings | the diff touches a security trigger (below) |
 | 9 | Verify findings | `review-verifier` | all findings, revision | CONFIRMED / OVERSTATED to publish, UNPROVEN as questions, REFUTED as retractions | findings go to an author or a PR |
@@ -54,11 +54,38 @@ Default masks (the project file overrides them):
 Stage 7 runs only if a crossing call is in the diff, stage 8 only if a trigger is touched, even
 when the mask lists them: the mask says "check", the trigger says "run".
 
+## The requirements file
+
+A subagent reads nothing of the conversation, so at `standard` and `large` the output of Clarify
+is a file, not only a message. Every later stage is briefed with its path and reads the same text;
+it also survives a context compaction that a conversation does not.
+
+- **When.** Size `standard` and `large`. At `trivial` and `small` the requirements stay in the
+  brief: a file for a one-function change is ceremony.
+- **Where.** `docs/requirements/<slug>.md`, one file per task; `<slug>` is the tracker id when the
+  project has one, otherwise a short kebab-case name. `docs/PIPELINE.md` may name another path.
+- **What.** The template is `templates/REQUIREMENTS.md` in this skill: `Status`, deliverables, out
+  of scope, decisions taken, acceptance criteria, open questions.
+- **Acceptance criteria.** One per observable behaviour, each `### AC-N: <name>` with `GIVEN`
+  (state), `WHEN` (one action or event), `THEN` (what an outside observer can check). Ids are
+  stable: a dropped criterion keeps its number and is marked withdrawn. The id is what the other
+  stages cite: the builder's report names the test that proves each `AC-N`, `qa-expert` puts the
+  ids into strategy and matrix rows, a reviewer who finds the diff contradicting a criterion names
+  it in the finding.
+- **Status.** `Draft` until Gate 1 is approved and no blocking question is open; `Approved` after;
+  `Delivered` at Gate 2. A builder briefed with a `Draft` file ends with `BLOCKED`. A change of
+  scope after Gate 1 is an edit of the file shown to the user, never a silent drift in a brief.
+- **Afterwards.** The file stays where it is as the record of what was asked. It is not merged
+  into a description of the whole system and nothing keeps it in sync with later tasks: a later
+  task that changes the same behaviour writes its own file and says which earlier one it revises.
+
 ## The two gates
 
 The pipeline stops and shows its state at two points, whatever the autonomy mode:
 
-- **Gate 1, after Clarify (and Design when it runs).** The expanded requirements, the ADR if
+- **Gate 1, after Clarify (and Design when it runs).** The expanded requirements (at `standard`
+  and `large`: the path of the requirements file, whose `Status` the approval moves from `Draft`
+  to `Approved`), the ADR if
   any, the stage mask chosen with the size tier stated in one line, and the active agent set
   (named: who will be spawned, who is named by the mask but not spawned at this size). Nothing
   is implemented before this is shown.
@@ -107,7 +134,8 @@ Checked at Gate 2, each line answered yes, no, or skipped-because:
 - Every stage in the mask ran, or the report says which did not and why.
 - Review findings: CRITICAL and HIGH are closed or explicitly accepted by the user.
 - The diff stayed inside the declared scope; any excess is named and was authorised.
-- Tests prove the changed behaviour, not only that a command ran.
+- Tests prove the changed behaviour, not only that a command ran. With a requirements file:
+  every `AC-N` has a named test or is listed as unproven, and `Status` is set to `Delivered`.
 - Artifacts the project requires exist (ADR, matrix rows, environment spec) and are current.
 - Rollback or revert path stated for anything deployed or migrated.
 - Documentation that names the changed behaviour was updated or listed as drift.
@@ -117,6 +145,7 @@ Checked at Gate 2, each line answered yes, no, or skipped-because:
 | Artifact | Path | Owner |
 |---|---|---|
 | Pipeline | `docs/PIPELINE.md` | `pipeline-init` |
+| Requirements (size `standard` and `large`) | `docs/requirements/<slug>.md` | main loop at Clarify |
 | ADRs | `docs/adr/NNNN-<slug>.md` | `architect` |
 | Test strategy and matrix | `docs/qa/TEST-STRATEGY.md`, `docs/qa/COVERAGE-MATRIX.md` | `qa-expert` |
 | Environment spec | `docs/qa/ENVIRONMENT.md` | `test-automator` |

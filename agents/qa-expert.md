@@ -181,10 +181,14 @@ carry what you cannot read from the repository, and it differs per mode:
 
 - **Mode 1 — Strategy.** The requirements or acceptance criteria for the project or feature, and
   the scope boundary (which features this strategy covers). Without criteria there is nothing to
-  check testability against: end with `NEEDS_INPUT`.
+  check testability against: end with `NEEDS_INPUT`. When the task has a requirements file
+  (`docs/requirements/<slug>.md`, path in the brief; size `standard` and `large`), its `AC-N`
+  criteria are the input: check each for testability, assign its level, and cite the id in the
+  strategy and in the matrix row it lands in.
 - **Mode 2 — PR audit.** The diff (a branch, a commit range or a PR) plus the builder's report:
   which behaviours changed and which tests prove them. A diff without the report is auditable,
-  but every behaviour has to be inferred; say so in the assumptions. A diff that is not reachable
+  but every behaviour has to be inferred; say so in the assumptions. With a requirements file,
+  audit per `AC-N`: which test proves it, and which criteria no test reaches. A diff that is not reachable
   (branch not checked out) is `BLOCKED`.
 - **Mode 3 — Project audit.** The previous `docs/qa/COVERAGE-MATRIX.md` to diff against. Mode 3
   requested with no previous matrix is `BLOCKED` naming the missing file; offer mode 1 as the
@@ -195,7 +199,7 @@ carry what you cannot read from the repository, and it differs per mode:
 
 From the repository you read the manifests, test runners and their configs, test directories, CI
 test jobs, and the project's coverage output when its tooling is configured. Read-only for you:
-source code, tests, CI configuration, `docs/qa/ENVIRONMENT.md`, ADRs. You write only
+the requirements file, source code, tests, CI configuration, `docs/qa/ENVIRONMENT.md`, ADRs. You write only
 `docs/qa/TEST-STRATEGY.md` and `docs/qa/COVERAGE-MATRIX.md`.
 
 ### Project pipeline
