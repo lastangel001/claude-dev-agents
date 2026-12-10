@@ -81,6 +81,9 @@ mandatory, not optional.
    A THEN nobody can check from outside goes to the open questions, not into the criteria.
    `Status: Draft` stays while a blocking question is open. Later stages cite the ids, so
    an inferred criterion is marked as inferred in its name until the requester confirms it.
+   At `large` the file also carries `## Slices` (`### S-N` with `Closes`, `Depends on`,
+   `Touches`; every criterion closed by exactly one slice). The cut follows the technical
+   decision, so write it after the design is settled, not during the first pass.
 
 ### 3. Draft-task — задачи в трекер
 

@@ -1,6 +1,6 @@
 # claude-dev-agents
 
-![version](https://img.shields.io/badge/version-1.37.0-blue)
+![version](https://img.shields.io/badge/version-1.38.0-blue)
 
 Curated [Claude Code](https://claude.com/claude-code) **subagents** and **skills** for software development — a language-agnostic systems architect plus strictly-typed, tested, idiomatic PHP and Python builders with built-in reviewers, a front-end reviewer for JavaScript/TypeScript and Vue, language-agnostic review roles for cross-service contracts and for verifying findings before they reach the author, and a QA pair: a coverage strategist/auditor and a Playwright E2E builder.
 
@@ -185,7 +185,11 @@ decisions taken and acceptance criteria with stable ids (`### AC-N` with GIVEN /
 The builder's report names the test that proves each `AC-N`, `qa-expert` cites the ids in the
 strategy and the coverage matrix, a reviewer names the criterion a diff contradicts. A file with
 `Status: Draft` blocks a builder. Smaller tasks carry the requirements in the brief and write no
-file. In a project that already uses [OpenSpec](https://openspec.dev/), `pipeline-init` sees the
+file. At `large` the file ends with `## Slices`: the work cut into pieces (`### S-N` with
+`Closes`, `Depends on`, `Touches`), each leaving the tree green and each closing its own
+criteria. The builder and the language reviewer run once per slice, in order and one at a time,
+so a builder never holds the whole task and an early mistake is caught before the next slice is
+built on it; the other stages run once over the whole diff. In a project that already uses [OpenSpec](https://openspec.dev/), `pipeline-init` sees the
 `openspec/` tree and points the pipeline at `openspec/changes/<name>/` instead: agents read the
 change and cite its requirements and scenarios, never write there and never call the `openspec`
 CLI, so the agents carry no dependency on it.

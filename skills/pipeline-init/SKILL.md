@@ -79,6 +79,8 @@ non-zero `openspec-specs` and no recent commits there is a hint, not a verdict):
 - **Read-only.** No agent of this pipeline writes under `openspec/` or calls the `openspec` CLI:
   proposing, syncing and archiving a change stay with OpenSpec's own commands, run by the user or
   the main loop on request. `design.md` of a change does not replace an ADR for a one-way door.
+  At `large` the numbered groups of the change's `tasks.md` are the slices, and no `## Slices`
+  section is written.
 
 Write these four points into `## Requirements source` of `docs/PIPELINE.md` (the template has the
 section; delete it when the project does not use OpenSpec). The layout above is the one OpenSpec
@@ -126,6 +128,9 @@ Ask «Write these two files?» and wait for an explicit yes. On yes:
 1. `docs/PIPELINE.md` from `templates/PIPELINE.md`, every `{{placeholder}}` filled or the line
    removed; the `## Signals at the time of writing` block holds the script output verbatim. In an
    update run, patch instead of overwrite.
+   `{{slice_commits}}` is the project's own commit rule when it has one (a convention file, the
+   history), otherwise «not prescribed, the reviewer's brief lists the files»; do not invent a
+   rule the project does not have.
    Fill `## Project rules for agents` with one subsection per active agent: where the role writes,
    what it never touches, what the project adds to the role's defaults; drop the subsections of
    agents that are not active. Every agent's contract reads its subsection before its defaults.
@@ -142,7 +147,9 @@ Every session loads the CLAUDE.md block, which names the active agents and point
 `docs/PIPELINE.md`. At the start of a task the main loop states the operation and size in one line,
 reads the matching row, announces the active set, and runs the stages. At `standard` and `large`
 Clarify ends with the requirements file (`templates/REQUIREMENTS.md`, default path
-`docs/requirements/<slug>.md`), and its path goes into the brief of every later stage. Every
+`docs/requirements/<slug>.md`), and its path goes into the brief of every later stage. At `large`
+the file ends with `## Slices`, written after Design, and stages 5 and 6 run once per slice, in
+order and one at a time (`references/stages.md`, «Slices»). Every
 agent's `## Input`
 contract makes it read `docs/PIPELINE.md` and its own subsection of `## Project rules for agents`
 before its defaults; the main loop also pastes that subsection into the brief, because a subagent

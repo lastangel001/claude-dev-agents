@@ -141,6 +141,12 @@ carry what you cannot read from the repository:
   one is unproven and why. `Status: Draft` blocks implementation: end with `BLOCKED` naming it.
   A criterion that contradicts the code or another criterion is a `NEEDS_INPUT`, not a choice
   you make. Without a file the brief carries the scope, as above.
+- **The slice, when the brief names one.** At size `large` the requirements file ends with
+  `## Slices`, and the brief names one `S-N`. That slice is your scope for this run: build the
+  criteria on its `Closes` line and nothing of the later slices, leave the tree green, name the
+  slice in your report, and name any file you changed outside its `Touches`. A slice whose
+  `Depends on` is not built yet is `BLOCKED`. A file with `## Slices` and a brief that names
+  none is a `NEEDS_INPUT`: ask which one, do not build them all.
 - **Constraints.** Target PHP version if below 8.3, files you must not touch, a diff-size ceiling
   if one applies, whether tests are expected at a level other than unit, whether a schema change
   is allowed in this change at all.

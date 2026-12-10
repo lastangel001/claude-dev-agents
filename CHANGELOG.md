@@ -5,6 +5,34 @@ All notable changes to this project are documented here. Format loosely follows
 
 ## [Unreleased]
 
+## [1.38.0] — 2026-12-10
+
+### Added
+- **A `large` task is built and reviewed slice by slice.** Stage 5 handed the builder the whole
+  requirements file whatever the size, so at `large` one subagent held every criterion and every
+  module, and the reviewer got a single diff. The requirements file now ends with `## Slices` at
+  `large` (optional at `standard`): `### S-N: <name>` with `Closes` (the `AC-N` it proves),
+  `Depends on` and `Touches`. A slice leaves the tree green; every criterion is closed by exactly
+  one slice; groundwork is a slice with `Closes: none`. The main loop writes the cut after Design
+  and Gate 1 shows it. Stages 5 and 6 loop over the slices in order, a CRITICAL or HIGH finding
+  is closed before the next slice starts, and stages 7 to 12 run once over the whole diff. Slices
+  run one at a time: parallel builders in one working tree are left out on purpose. Whether a
+  slice is a commit stays the project's rule. The idea of an ordered, separately checkable
+  decomposition comes from spec-driven workflows; no `tasks.md` and no separate plan file are
+  added.
+
+### Changed
+- `references/stages.md`: new section «Slices»; stages 5 and 6, Gate 1 and the delivery checklist
+  name them. `templates/REQUIREMENTS.md` gains the `## Slices` section, `templates/PIPELINE.md`
+  a «Slices» line under gates with the `{{slice_commits}}` placeholder.
+- `php-developer`, `python-developer`, `js-developer`: a brief that names `S-N` narrows the scope
+  to that slice; an unbuilt dependency is `BLOCKED`, a sliced file with no slice named is
+  `NEEDS_INPUT`.
+- `php-reviewer`, `python-reviewer`, `js-reviewer`: review the diff of one slice against its
+  `Closes` criteria; code of a later slice or outside `Touches` is a finding.
+- `docs/AGENT-CONTRACT.md`, `analyst-patterns` (`references/modes.md`), `pipeline-init`
+  `SKILL.md`: describe the slices; in an OpenSpec project the groups of `tasks.md` play the part.
+
 ## [1.37.0] — 2026-12-04
 
 ### Added

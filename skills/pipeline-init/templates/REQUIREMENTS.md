@@ -3,8 +3,9 @@
 <!-- Written by the main loop at stage 1 (Clarify) for a task of size standard or large.
      One file per task: docs/requirements/<slug>.md unless docs/PIPELINE.md names another path;
      <slug> is the tracker id when the project has one, otherwise a short kebab-case name.
-     Language of the prose: the project's. Headings, `Status:` words, `AC-N` ids and the
-     GIVEN / WHEN / THEN keywords stay as written here: agents look them up. -->
+     Language of the prose: the project's. Headings, `Status:` words, `AC-N` and `S-N` ids, the
+     GIVEN / WHEN / THEN keywords and the `Closes` / `Depends on` / `Touches` labels stay as
+     written here: agents look them up. -->
 
 Status: Draft
 Task: {{tracker_id_or_none}}
@@ -48,3 +49,24 @@ Operation and size: {{operation}}, {{size}}
      criterion or deliverable changes with the answer. Delete the section when it is empty. -->
 
 - {{question}} — {{who answers}}; changes {{AC-N or deliverable}}
+
+## Slices
+
+<!-- Mandatory at size large, optional at standard; delete the section otherwise. Written after
+     Design and before Gate 1. A slice leaves the tree green and its criteria can be checked
+     without the later slices. Every criterion that is not withdrawn is closed by exactly one
+     slice; groundwork that proves nothing by itself is a slice with «Closes: none». Order by
+     dependency, a dependency points only backwards. Ids are stable. Stages 5 and 6 run once per
+     slice, in this order, one at a time. -->
+
+### S-1: {{name}}
+
+- Closes: {{AC-N, AC-N | none}}
+- Depends on: none
+- Touches: {{modules or paths}}
+
+### S-2: {{name}}
+
+- Closes: {{AC-N}}
+- Depends on: S-1
+- Touches: {{modules or paths}}

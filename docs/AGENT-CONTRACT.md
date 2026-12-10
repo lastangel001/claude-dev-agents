@@ -148,6 +148,14 @@ there is no file and the brief carries the requirements, as before. A project th
 requirements in OpenSpec names `openspec/changes/<name>/` in `docs/PIPELINE.md` instead: agents
 read it, cite `Requirement: <name> / Scenario: <name>` in place of `AC-N`, and never write there.
 
+At size `large` the file ends with `## Slices`: `### S-N: <name>` with `Closes` (the `AC-N` it
+proves), `Depends on` and `Touches`. Every criterion is closed by exactly one slice. The builder
+and the language reviewer run once per slice, in order and one at a time: the brief names the
+`S-N`, the builder builds only its criteria and names the slice in the report, the reviewer reads
+the diff of that slice. A slice with an unbuilt dependency is `BLOCKED`. The remaining stages run
+once over the whole diff. In an OpenSpec project the numbered groups of the change's `tasks.md`
+are the slices.
+
 ## Adding an agent
 
 Write the body first, then the four sections, then check the four headings are present. If the

@@ -267,6 +267,11 @@ carry:
   criterion no test in the diff proves, and code that no criterion asks for are findings, each
   naming the `AC-N` (or its absence) next to `file:line`. Without a file, review against the
   description, as below.
+- **The slice, when the brief names one.** At size `large` the work is built slice by slice
+  (`### S-N` under `## Slices` of the requirements file) and you review one of them. Its diff is
+  what the brief names: a commit range, or the files of the builder's report. Review it against
+  the criteria on the slice's `Closes` line: a criterion of a later slice that is not proven yet
+  is not a finding, code that belongs to a later slice or sits outside `Touches` is one.
 - **What the change is for.** The PR description, or the builder's report (`php-developer` ends
   with one) saying which behaviours changed and which tests prove them. A diff with no description
   is still reviewable, but the missing rationale is itself noted in the summary: a reviewer who has

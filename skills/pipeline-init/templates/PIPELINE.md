@@ -54,8 +54,9 @@ State the operation and size in one line at Gate 1 so the user can override.
 ## Gates and autonomy
 
 - **Mode:** `{{autonomy}}` (propose → guided → autonomous; raise after tasks run without manual correction)
-- **Gate 1** after Clarify and Design: requirements (at `standard` and `large` the requirements file; approval moves its `Status` to `Approved`), ADR if any, stage mask with size, active set. Nothing implemented before it is shown.
+- **Gate 1** after Clarify and Design: requirements (at `standard` and `large` the requirements file; approval moves its `Status` to `Approved`; at `large` with its `## Slices`), ADR if any, stage mask with size, active set. Nothing implemented before it is shown.
 - **Gate 2** before Deliver: diff summary, verdicts, open questions, the delivery checklist. Nothing pushed, merged or released before it is shown.
+- **Slices** at `large`: stages 5 and 6 run once per `S-N` of the requirements file, in order, one at a time; the other stages run once over the whole diff. A slice is a commit: {{slice_commits}}.
 
 ## Security triggers
 
@@ -87,6 +88,8 @@ moves that stage into the main loop.
 - Where an agent's defaults say `AC-N`, cite `Requirement: <name> / Scenario: <name>` from the
   delta spec. Current behaviour of the system: `openspec/specs/<domain>/spec.md`.
 - A change has no `Status:` line: approval at Gate 1 makes it approved, and the brief says so.
+- At `large` the numbered groups of the change's `tasks.md` are the slices; no `## Slices`
+  section is written.
 - Read-only for every agent: nothing is written under `openspec/`, the `openspec` CLI is not
   called. A change's `design.md` does not replace an ADR for a one-way door.
 
@@ -133,7 +136,7 @@ moves that stage into the main loop.
 - Every stage in the mask ran, or the report says which did not and why.
 - CRITICAL and HIGH findings closed or explicitly accepted.
 - The diff stayed inside the declared scope; any excess named and authorised.
-- Tests prove the changed behaviour; with a requirements file, every `AC-N` has a named test or is listed as unproven, and its `Status` is `Delivered`.
+- Tests prove the changed behaviour; with a requirements file, every `AC-N` has a named test or is listed as unproven, and its `Status` is `Delivered`; with slices, every `S-N` was built and reviewed.
 - Required artifacts exist and are current.
 - Rollback or revert path stated for anything deployed or migrated.
 - Documentation naming the changed behaviour updated or listed as drift.
