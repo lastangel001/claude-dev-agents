@@ -9,7 +9,7 @@ and when to stop and ask. `pipeline-init` fills the second part; this file is th
 | # | Stage | Owner | Input | Output | Mandatory when |
 |---|---|---|---|---|---|
 | 0 | Investigate | `root-cause-investigator` | symptom, revision, where to run things | cause with evidence chain, failing test as text, blast radius, refuted hypotheses | a `fix` whose cause is not obvious; a regression after a deploy; a flaky test |
-| 1 | Clarify | main loop (with `analyst-writer` skill, or the agent for a fan-out) | ticket, conversation | expanded requirements: deliverables, out of scope, decisions taken, acceptance criteria, open questions; at `standard` and `large` written to the requirements file (below) | always; open questions stop the pipeline here |
+| 1 | Clarify | main loop (with `analyst-writer` skill, or the agent for a fan-out) | ticket, conversation | expanded requirements: deliverables, out of scope, decisions taken, acceptance criteria, open questions; at `standard` and `large` written to the requirements file (below), with the coverage table | always; open questions stop the pipeline here |
 | 2 | Design | `architect` | requirements, repository | ADR or a short answer | a one-way door: data model, persistence engine, public API contract, service boundary, auth model |
 | 3 | Pressure-test | `design-reviewer` | the design, or the approach in a diff, or an old ADR | falsifiable findings, open questions | same one-way doors; any decision expensive to reverse |
 | 4 | Test strategy | `qa-expert` mode 1 | the requirements file with its `AC-N` criteria | `docs/qa/TEST-STRATEGY.md`, matrix rows citing `AC-N` | a feature with more than one test level, or acceptance criteria that look untestable |
@@ -65,14 +65,21 @@ it also survives a context compaction that a conversation does not.
 - **Where.** `docs/requirements/<slug>.md`, one file per task; `<slug>` is the tracker id when the
   project has one, otherwise a short kebab-case name. `docs/PIPELINE.md` may name another path.
 - **What.** The template is `templates/REQUIREMENTS.md` in this skill: `Status`, deliverables, out
-  of scope, decisions taken, acceptance criteria, open questions.
+  of scope, decisions taken, acceptance criteria, coverage, open questions; slices at `large`.
 - **Acceptance criteria.** One per observable behaviour, each `### AC-N: <name>` with `GIVEN`
   (state), `WHEN` (one action or event), `THEN` (what an outside observer can check). Ids are
   stable: a dropped criterion keeps its number and is marked withdrawn. The id is what the other
   stages cite: the builder's report names the test that proves each `AC-N`, `qa-expert` puts the
   ids into strategy and matrix rows, a reviewer who finds the diff contradicting a criterion names
   it in the finding.
-- **Status.** `Draft` until Gate 1 is approved and no blocking question is open; `Approved` after;
+- **Coverage.** Clarify runs a completeness pass, and the file keeps its trace, so a reader can
+  tell «considered and does not arise» from «forgotten». `## Coverage` is a table of six rows:
+  empty and initial states, error paths, limits and volumes, permissions, concurrency and
+  repeats, existing data. Each outcome is the `AC-N` that cover the category, or
+  `Out of scope: <reason>`, or `n/a: <reason>`. A row is never left empty, and a reason is a
+  fact about this task, not «not relevant».
+- **Status.** `Draft` until Gate 1 is approved, no blocking question is open and no coverage row
+  is empty; `Approved` after;
   `Delivered` at Gate 2. A builder briefed with a `Draft` file ends with `BLOCKED`. A change of
   scope after Gate 1 is an edit of the file shown to the user, never a silent drift in a brief.
 - **Another source.** A project that already keeps requirements in a spec tool says so in
@@ -80,7 +87,8 @@ it also survives a context compaction that a conversation does not.
   of writing its own file. `pipeline-init` proposes this when it finds an OpenSpec tree
   (`openspec/changes/<name>/`): the criteria are cited by requirement and scenario name instead
   of `AC-N`, the change's `tasks.md` plays the part of the slices (below), and no agent writes
-  there.
+  there. The coverage table has no file to live in then: the main loop shows it in the Gate 1
+  message.
 - **Afterwards.** The file stays where it is as the record of what was asked. It is not merged
   into a description of the whole system and nothing keeps it in sync with later tasks: a later
   task that changes the same behaviour writes its own file and says which earlier one it revises.
@@ -128,7 +136,7 @@ The pipeline stops and shows its state at two points, whatever the autonomy mode
 
 - **Gate 1, after Clarify (and Design when it runs).** The expanded requirements (at `standard`
   and `large`: the path of the requirements file, whose `Status` the approval moves from `Draft`
-  to `Approved`; at `large` it includes the slices), the ADR if
+  to `Approved`; it carries the coverage table and, at `large`, the slices), the ADR if
   any, the stage mask chosen with the size tier stated in one line, and the active agent set
   (named: who will be spawned, who is named by the mask but not spawned at this size). Nothing
   is implemented before this is shown.

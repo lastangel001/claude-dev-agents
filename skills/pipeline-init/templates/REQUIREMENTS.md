@@ -43,6 +43,23 @@ Operation and size: {{operation}}, {{size}}
 - WHEN {{action or event}}
 - THEN {{observable outcome}}
 
+## Coverage
+
+<!-- The trace of the completeness pass: one row per category, never an empty outcome. The
+     outcome is the ids of the criteria that cover the category, or «Out of scope: <reason>»
+     (the behaviour exists and this task leaves it alone), or «n/a: <reason>» (the category
+     does not arise here). An empty outcome keeps Status at Draft. Keep the six rows and their
+     names; a category the project adds goes below them. -->
+
+| Category | Outcome |
+|---|---|
+| Empty and initial states | {{AC-N \| Out of scope: reason \| n/a: reason}} |
+| Error paths | {{...}} |
+| Limits and volumes | {{...}} |
+| Permissions | {{...}} |
+| Concurrency and repeats | {{...}} |
+| Existing data | {{...}} |
+
 ## Open questions
 
 <!-- A blocking question keeps Status at Draft. Each one names who answers it and which

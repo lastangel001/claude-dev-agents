@@ -69,6 +69,11 @@ mandatory, not optional.
    built (`explanation-patterns`, Need-Solution-Result, the violation sign).
 4. Run the completeness checklist: happy path, edge cases, failure modes, data volumes
    and migration, permissions/access, monitoring, rollout and rollback, definition of done.
+   Inside a pipeline the pass leaves a trace: the `## Coverage` table of the requirements file
+   has six rows (empty and initial states, error paths, limits and volumes, permissions,
+   concurrency and repeats, existing data), and each gets the `AC-N` that cover it,
+   `Out of scope: <reason>` or `n/a: <reason>`. No row stays empty. Monitoring, rollout and the
+   definition of done seldom become a criterion and have no row.
 5. Name contradictions and risks explicitly — a contradiction between two stakeholders
    is a finding, not an embarrassment to smooth over.
 6. Deliver: structured breakdown + prioritized question list (see below).

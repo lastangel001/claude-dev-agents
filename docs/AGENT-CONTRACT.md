@@ -156,6 +156,12 @@ the diff of that slice. A slice with an unbuilt dependency is `BLOCKED`. The rem
 once over the whole diff. In an OpenSpec project the numbered groups of the change's `tasks.md`
 are the slices.
 
+The file also keeps the trace of Clarify's completeness pass in `## Coverage`: six categories
+(empty and initial states, error paths, limits and volumes, permissions, concurrency and repeats,
+existing data), each with the `AC-N` that cover it, `Out of scope: <reason>` or `n/a: <reason>`.
+An empty row keeps `Status: Draft`. No agent's input changes: the table is for Gate 1 and for a
+reader who asks whether a category was considered.
+
 ## Adding an agent
 
 Write the body first, then the four sections, then check the four headings are present. If the

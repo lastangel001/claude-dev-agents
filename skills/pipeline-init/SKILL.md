@@ -80,7 +80,8 @@ non-zero `openspec-specs` and no recent commits there is a hint, not a verdict):
   proposing, syncing and archiving a change stay with OpenSpec's own commands, run by the user or
   the main loop on request. `design.md` of a change does not replace an ADR for a one-way door.
   At `large` the numbered groups of the change's `tasks.md` are the slices, and no `## Slices`
-  section is written.
+  section is written. The coverage table of Clarify is shown in the Gate 1 message and written
+  nowhere.
 
 Write these four points into `## Requirements source` of `docs/PIPELINE.md` (the template has the
 section; delete it when the project does not use OpenSpec). The layout above is the one OpenSpec

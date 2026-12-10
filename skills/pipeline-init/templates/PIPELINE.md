@@ -54,7 +54,7 @@ State the operation and size in one line at Gate 1 so the user can override.
 ## Gates and autonomy
 
 - **Mode:** `{{autonomy}}` (propose → guided → autonomous; raise after tasks run without manual correction)
-- **Gate 1** after Clarify and Design: requirements (at `standard` and `large` the requirements file; approval moves its `Status` to `Approved`; at `large` with its `## Slices`), ADR if any, stage mask with size, active set. Nothing implemented before it is shown.
+- **Gate 1** after Clarify and Design: requirements (at `standard` and `large` the requirements file; approval moves its `Status` to `Approved`; with its `## Coverage` table and, at `large`, its `## Slices`), ADR if any, stage mask with size, active set. Nothing implemented before it is shown.
 - **Gate 2** before Deliver: diff summary, verdicts, open questions, the delivery checklist. Nothing pushed, merged or released before it is shown.
 - **Slices** at `large`: stages 5 and 6 run once per `S-N` of the requirements file, in order, one at a time; the other stages run once over the whole diff. A slice is a commit: {{slice_commits}}.
 
@@ -90,6 +90,8 @@ moves that stage into the main loop.
 - A change has no `Status:` line: approval at Gate 1 makes it approved, and the brief says so.
 - At `large` the numbered groups of the change's `tasks.md` are the slices; no `## Slices`
   section is written.
+- The coverage table of Clarify is shown in the Gate 1 message; nothing is written under
+  `openspec/`.
 - Read-only for every agent: nothing is written under `openspec/`, the `openspec` CLI is not
   called. A change's `design.md` does not replace an ADR for a one-way door.
 

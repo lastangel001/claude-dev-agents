@@ -5,6 +5,26 @@ All notable changes to this project are documented here. Format loosely follows
 
 ## [Unreleased]
 
+## [1.39.0] — 2026-12-10
+
+### Added
+- **The requirements file keeps the trace of the completeness pass.** `analyst-patterns` already
+  ran a completeness checklist at Clarify, but nothing of it reached the file: a reader could
+  not tell a category that was considered and does not arise from one that was forgotten. The
+  file now has `## Coverage`, a table of six categories (empty and initial states, error paths,
+  limits and volumes, permissions, concurrency and repeats, existing data). Each outcome is the
+  `AC-N` that cover the category, `Out of scope: <reason>` or `n/a: <reason>`; an empty row
+  keeps `Status: Draft`, and Gate 1 shows the table. At `standard` and `large`, the sizes that
+  have a file. In an OpenSpec project the table is shown in the Gate 1 message and written
+  nowhere. No agent's input or behaviour changes.
+
+### Changed
+- `templates/REQUIREMENTS.md`: new `## Coverage` section. `references/stages.md`: stage 1, the
+  requirements-file section, the `Status` rule and Gate 1 name it. `templates/PIPELINE.md`,
+  `pipeline-init` `SKILL.md`, `docs/AGENT-CONTRACT.md`: one line each.
+- `analyst-patterns` (`references/modes.md`, Analyze): the checklist step says which six
+  categories get a row and that none stays empty.
+
 ## [1.38.0] — 2026-12-10
 
 ### Added
