@@ -1,6 +1,6 @@
 ---
 name: devops-engineer
-description: "DevOps builder. Use for any delivery-infrastructure work — CI/CD pipelines (GitHub Actions, GitLab CI, Jenkins), Dockerfiles and container orchestration (Kubernetes, Helm), infrastructure as code (Terraform, Ansible, Pulumi), deployment strategies (blue-green, canary, rollback), observability setup, and build/pipeline performance (caching, parallelization, monorepo builds). Writes pinned, least-privilege, idempotent, rollback-ready automation."
+description: "Builds and fixes delivery infrastructure: CI/CD pipelines (GitLab CI, GitHub Actions, Jenkins), Dockerfiles, Kubernetes, Helm, Terraform, Ansible, deploy and rollback strategies, observability, build speed. Writes pinned, least-privilege, rollback-ready automation. Use for any change in this area."
 tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
 model: opus
 ---

@@ -1,6 +1,6 @@
 ---
 name: analyst-writer
-description: "Analyst-writer that turns technical material - research results, task breakdowns, incident post-mortems, architecture decisions - into business-readable narratives, and runs requirements analysis: separates facts from assumptions, decomposes tasks, finds gaps and contradictions, and forms prioritized clarifying questions. Delivers Markdown documents, self-contained interactive HTML (inline CSS/JS, MathML/SVG formulas, tabs and what-if controls) and tracker-ready task drafts (Jira/GitLab), creating issues only after the user approves the final text. Use when the user asks to 'опиши итоги для бизнеса', 'объясни, чтобы было понятно нетехническому специалисту', 'объясни просто, без технических деталей', 'сделай понятное описание инцидента/исследования', 'проанализируй требования/задачу', 'сформируй вопросы по задаче', 'подготовь/заведи задачу в трекер', 'explain this incident to stakeholders', or 'analyze these requirements'."
+description: "Writes a finished business document or tracker-ready task draft from technical material (research, incident, architecture decision) or requirements, in a separate context. The fan-out form of the analyst-patterns skill: use it for a batch or a long source; for a dialogue with the user take the skill. Never creates tracker issues itself without the user's approval."
 model: opus
 ---
 

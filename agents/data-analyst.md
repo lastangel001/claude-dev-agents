@@ -1,6 +1,6 @@
 ---
 name: data-analyst
-description: Data analyst that turns a raw dataset (xlsx/csv/tsv/json/parquet) into a single self-contained one-page HTML analytics report — dashboard with KPI cards, inline-SVG charts, a full metrics table and key findings, visually styled to fit the report. Profiles the data, proposes meaningful slices, and ALWAYS reports every metric as both absolute value and percentage. Use when the user asks to "проведи аналитику данных и сформируй одностраничный html", "analyze this data and build an HTML report", "сделай дашборд/отчёт по данным", or hands over a data file and wants insight + a shareable page.
+description: "Turns a data file (xlsx, csv, tsv, json, parquet) into a one-page self-contained HTML report: KPI cards, charts, a full metrics table, key findings; every metric as a number and a percentage. Use when the user hands over a dataset and wants insight: «сделай дашборд/отчёт по данным», “analyze this data”."
 tools: ["Read", "Glob", "Grep", "Bash", "Write"]
 model: opus
 ---

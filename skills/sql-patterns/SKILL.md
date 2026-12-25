@@ -1,6 +1,6 @@
 ---
 name: sql-patterns
-description: Data-store patterns for builders and reviewers — schema design (types, constraints, indexes, soft delete, multi-tenant), query hygiene (N+1, cursor pagination, EXPLAIN, isolation, lock ordering, SKIP LOCKED), zero-downtime migrations (expand-contract, concurrent indexes, batched backfills, forward-only rollback) for PostgreSQL, MySQL/MariaDB and SQLite; ORM escape hatches and drift checks for Doctrine, Eloquent, Django ORM and SQLAlchemy/Alembic; one section each for MongoDB, Redis/Dragonfly, ClickHouse, Elasticsearch/OpenSearch. Activate when writing, reviewing or planning anything that touches a database, or on «миграция», «добавь индекс», «схема таблицы», «N+1», «медленный запрос», «бэкфилл», «ревью миграции», «MongoDB», «Redis», «ClickHouse», «Elasticsearch», «write a migration», «design the schema», «review this query», «zero-downtime migration».
+description: "Database patterns: schema, indexes, query speed, zero-downtime migrations for PostgreSQL, MySQL and SQLite; ORM traps; MongoDB, Redis, ClickHouse, Elasticsearch. Activate when writing, reviewing or planning anything that touches a database: «миграция», «добавь индекс», «N+1», «медленный запрос», «бэкфилл», “design the schema”."
 ---
 
 # Data-store Patterns

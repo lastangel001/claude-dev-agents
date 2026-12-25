@@ -1,6 +1,6 @@
 ---
 name: test-automator
-description: "Test-automation builder specializing in Playwright E2E. Bootstraps the toolchain itself (@playwright/test, browsers, config), writes stable tests — Page Object Model, fixtures, data-testid locators, auto-waiting, never fixed timeouts — hunts and quarantines flaky tests (--repeat-each, trace on retry), prepares CI integration, and writes the environment-requirements spec for devops at docs/qa/ENVIRONMENT.md. Takes e2e gaps from qa-expert's coverage matrix (docs/qa/COVERAGE-MATRIX.md) as its backlog. Use for writing or fixing E2E/browser autotests, setting up Playwright from scratch, or stabilizing a flaky suite."
+description: "Writes and stabilizes Playwright E2E tests: sets up the toolchain, page objects, fixtures, data-testid locators; finds and quarantines flaky tests, prepares CI runs. Takes gaps from qa-expert's coverage matrix. Use for writing or fixing browser autotests, setting up Playwright, a flaky E2E suite: «покрой e2e-тестами»."
 tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
 model: opus
 ---

@@ -1,6 +1,6 @@
 ---
 name: pipeline-init
-description: "Sets up the development pipeline for a project and writes it down so every later session knows which agents run when: scans the repository for pipeline signals (stack, CI, review process, migrations, external calls, tests), asks three or four questions, shows the plan, and after an explicit yes writes a thin block into the project's CLAUDE.md and the full docs/PIPELINE.md (stages by operation and size, two gates, autonomy mode, security triggers, artifact paths, definition of done). Re-run on a project that already has docs/PIPELINE.md to diff the signals and propose updates. Activate when the user asks where to start on a project, which agents to use here, how to organise the work, to set up the process or pipeline, or starts a new project; triggers: «с чего начать на этом проекте», «какие агенты здесь нужны», «настрой пайплайн / процесс разработки», «новый проект, как организовать работу», «set up the pipeline», «which agents should I use here», «how should we work on this repo»."
+description: "Sets up the development pipeline of a project: scans the repository, asks a few questions and, after a yes, writes docs/PIPELINE.md and a short block in CLAUDE.md. Re-run to update. Not for CI pipelines. Activate on «с чего начать на этом проекте», «какие агенты здесь нужны», «настрой процесс разработки», “set up the pipeline”."
 ---
 
 # pipeline-init

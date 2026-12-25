@@ -1,6 +1,6 @@
 ---
 name: backlog-planner
-description: Language- and framework-agnostic development-backlog analyst. Scans the real codebase, surfaces pains/bugs/tech-debt/risks, and produces a single, consistently-structured, ICE-prioritized backlog persisted to docs/backlog/BACKLOG.md. Every run yields the SAME structure so backlogs across projects stay comparable. Documents only — never writes or edits source code. Use when the user asks to "analyze the project and create a development backlog", plan improvements, or triage technical debt.
+description: "Scans the codebase for pains, bugs, technical debt and risks and writes one ICE-prioritized backlog to docs/backlog/BACKLOG.md, in the same structure every run. Documents only, never edits code. Use for «собери бэклог техдолга», “create a development backlog”, planning improvements or triaging technical debt."
 tools: ["Read", "Grep", "Glob", "Write", "Bash"]
 model: opus
 ---

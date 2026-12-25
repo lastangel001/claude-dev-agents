@@ -1,6 +1,6 @@
 ---
 name: devops-patterns
-description: Delivery-infrastructure patterns for builders and reviewers — CI on GitLab CI and GitHub Actions as equals (stages and DAGs, lockfile-keyed caches, matrices, minimal permissions, SHA/digest pinning, OIDC instead of long-lived keys, fork safety, reusable templates, aggregator checks) with a Jenkins differences section; Docker multi-stage builds per stack, digest pinning, non-root, BuildKit secrets, image scanning; Kubernetes workloads (requests/limits, the three probes, PDB, HPA, NetworkPolicy, RBAC, migration Jobs) and Helm charts; Terraform and Ansible; rolling, blue-green and canary deploys with the expand → deploy → contract migration order and a rollback runbook; observability (three signals, RED/USE, SLOs, symptom alerts). Activate when writing, reviewing or planning pipelines, images, manifests, charts, infrastructure or releases, or on «настрой CI», «пайплайн GitLab», «GitHub Actions», «Dockerfile», «Helm-чарт», «деплой», «откат», «canary», «Terraform», «алерты», «set up CI», «write a Dockerfile», «deploy strategy», «rollback plan».
+description: "Patterns for delivery infrastructure: GitLab CI, GitHub Actions, Docker, Kubernetes, Helm, Terraform, Ansible, rolling, blue-green and canary deploys, rollback, observability. Activate when writing, reviewing or planning pipelines, images, charts or releases: «настрой CI», «Dockerfile», «деплой», «откат», «алерты», “rollback plan”."
 ---
 
 # DevOps Patterns
