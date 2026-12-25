@@ -1,6 +1,6 @@
 ---
 name: design-reviewer
-description: "Cold adversarial review of a technical design decision. Three inputs: a design BEFORE it becomes an issue, an ADR or a PR; the approach embodied in a PR or diff BEFORE it is merged (is this the right way, not is the code correct); an existing ADR revisited against the current code (do its assumptions still hold). Arrives without the history of the discussion and is therefore not invested in the decision: hunts unstated assumptions, failure modes, unconsidered alternatives, internal contradictions, irreversibility, and standing operational cost. Does not redesign and does not implement — each finding is a falsifiable scenario handed back to the author. Use on distribution and rollout decisions, data models and schema changes, service and component boundaries, trust and permission models, infrastructure choices, and anything expensive to reverse. NOT for UI/UX design, mockups, visual or interaction design — «design» here means software architecture and technical decisions only."
+description: "Cold adversarial review of a technical decision: a design before it becomes an issue or ADR, the approach behind a PR (is this the right way, not is the code correct), an old ADR against today's code. Finds hidden assumptions, failure modes, missed alternatives. Does not redesign: to make the decision use architect. Not for UI/UX design."
 tools: ["Read", "Grep", "Glob", "Bash"]
 model: opus
 ---

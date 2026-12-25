@@ -1,6 +1,6 @@
 ---
 name: security-reviewer
-description: "Cross-cutting security reviewer, language-agnostic and read-only. Runs when a diff touches a security trigger — authentication or authorization, user input or file uploads, database queries, file-system paths built from input, calls to external services, cryptography, tokens or sessions, secrets or environment configuration, dependency manifests or lockfiles — and reviews what the language reviewers structurally cannot: the access model across the change, trust boundaries, secrets in the repository and CI, SSRF and open redirects, weak or home-made crypto, vulnerable dependencies (using the project's own audit tooling, never installing any), permissions in CI workflows. Every finding carries severity, file:line, a concrete claim and the input or state that triggers it, so review-verifier can refute or confirm it. Use on any change in the trigger list, before a release, and after a dependency bump."
+description: "Read-only security review of a diff in any language. Use when a change touches authentication or authorization, user input, uploads, queries, paths built from input, external calls, crypto, tokens, sessions, secrets, dependencies or CI permissions; also before a release and to audit dependencies. For how to build it safely take security-patterns."
 tools: ["Read", "Grep", "Glob", "Bash"]
 model: opus
 ---

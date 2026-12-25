@@ -5,6 +5,18 @@ All notable changes to this project are documented here. Format loosely follows
 
 ## [Unreleased]
 
+## [1.40.0] — 2026-12-25
+
+### Changed
+- **Descriptions are at most 400 characters.** Every description is loaded into every session,
+  whether the agent is used or not, and Claude Code drops skill descriptions that do not fit its
+  budget. The longest ones ran past 1,000 characters and retold the body of the agent. They now
+  say what the agent or skill is for, when to call it and how it differs from its neighbour. The
+  bodies are unchanged. 22 descriptions rewritten.
+
+### Added
+- `test/agent-lint.sh` fails on a description longer than 400 characters (characters, not bytes).
+
 ## [1.39.0] — 2026-12-10
 
 ### Added

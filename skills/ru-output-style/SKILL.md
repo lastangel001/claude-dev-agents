@@ -1,6 +1,6 @@
 ---
 name: ru-output-style
-description: Style guard for Russian prose written for humans — findings, verdicts, summaries, report text, meeting plans, chat replies. Hard-bans the telltale AI-slop patterns (negative parallelisms «не просто X, а Y», long dash «—», math signs in prose, rule of three, «подводя итог» closings, chopped drama, colon reveals, deverbal adverb seams like «платя ростом»), guards reader comprehension (a term is glossed at its first use, not a later one), routes to a distilled catalog of 52 patterns with cures plus gold examples per genre, ships a deterministic linter (scripts/lint-ru.sh), and mandates a final check of fact integrity and parseability. Activate when writing Russian выводы, findings, резюме, verdict text, отчёт prose, план встречи, or any Russian text a person will read. Not for code, commit messages, English text, or legal/academic register (канцелярит там — жанр).
+description: "Style guard for Russian prose a person will read: выводы, резюме, отчёт, план встречи, ответ в чате. Bans AI-slop patterns and канцелярит, makes terms clear at first use, ships a linter and a final fact check. Activate when writing or cleaning up Russian text. Not for code, commit messages, English, legal or academic register."
 ---
 
 # Russian Output Style (ru-output-style)

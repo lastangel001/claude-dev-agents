@@ -1,6 +1,6 @@
 ---
 name: js-patterns
-description: Front-end JavaScript/TypeScript patterns — Vue 3 (Composition and Options API), Vue 2 differences, Nuxt 3/4, TypeScript at the boundary, framework-free browser code, Vitest + Vue Test Utils, ESLint flat config and vue-tsc. Covers what linters do not catch — XSS through raw HTML, listener/observer/chart leaks in long-lived SPAs, reactivity loss, store discipline, request-layer error handling. Activate when writing, reviewing or refactoring .vue / .ts / .js front-end code, or on «напиши компонент Vue», «ревью фронта», «Vue 3», «Nuxt», «TypeScript», «composable», «Pinia», «утечка слушателей», «XSS», «write a Vue component», «review this .vue», «front-end patterns».
+description: "Front-end JavaScript/TypeScript patterns: Vue 3, Vue 2 differences, Nuxt, framework-free code, Pinia, Vitest, ESLint, vue-tsc; XSS, leaks, reactivity loss, request errors. Activate when writing, reviewing or refactoring .vue, .ts or .js front-end code: «напиши компонент Vue», «ревью фронта», “write a Vue component”."
 ---
 
 # Front-end JavaScript / TypeScript Patterns

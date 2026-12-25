@@ -4,14 +4,14 @@
 #
 # Agents (agents/*.md):
 #   - frontmatter block present (--- on line 1, closed), no CR line endings
-#   - name == file basename; description non-empty; model in opus|sonnet|haiku|inherit
+#   - name == file basename; description non-empty, at most 400 characters; model in opus|sonnet|haiku|inherit
 #   - tools, when present, is a JSON-style list
 #   - exactly one of each contract heading outside fenced code:
 #       ## Input   ## Output   ## Handoff   ## Fragile points
 #   - the `### Terminal states` block matches docs/AGENT-CONTRACT.md verbatim
 #   - the `### Project pipeline` block (inside ## Input) matches docs/AGENT-CONTRACT.md verbatim
 # Skills (skills/*/SKILL.md):
-#   - frontmatter present, no CR; name == directory name; description non-empty
+#   - frontmatter present, no CR; name == directory name; description non-empty, at most 400 characters
 #
 # POSIX tools only (awk, grep, cmp, head); no GNU-only flags — CI runs this on macOS too.
 set -euo pipefail
@@ -43,6 +43,11 @@ frontmatter_value() {
 has_frontmatter() {
   awk 'NR == 1 && $0 != "---" { exit 1 } NR > 1 && /^---$/ { found = 1; exit } END { exit found ? 0 : 1 }' "$1"
 }
+
+# Every description is loaded into every session, so its length is a cost each user pays.
+DESC_MAX=400
+# char_count TEXT -> characters, not bytes, in any locale: UTF-8 continuation bytes are dropped
+char_count() { printf '%s' "$1" | LC_ALL=C tr -d '\200-\277' | wc -c | tr -d ' '; }
 
 # heading_count FILE HEADING -> number of lines equal to HEADING outside ``` fences
 heading_count() {
@@ -93,6 +98,8 @@ for f in "${REPO_ROOT}"/agents/*.md; do
 
   desc="$(frontmatter_value "$f" description)"
   [ -n "$desc" ] || { fail "$base: description missing or empty"; ok=0; }
+  n="$(char_count "$desc")"
+  [ "$n" -le "$DESC_MAX" ] || { fail "$base: description is $n characters, the limit is $DESC_MAX"; ok=0; }
 
   model="$(frontmatter_value "$f" model)"
   case "$model" in
@@ -158,6 +165,8 @@ for f in "${REPO_ROOT}"/skills/*/SKILL.md; do
 
   desc="$(frontmatter_value "$f" description)"
   [ -n "$desc" ] || { fail "skill $dir: description missing or empty"; ok=0; }
+  n="$(char_count "$desc")"
+  [ "$n" -le "$DESC_MAX" ] || { fail "skill $dir: description is $n characters, the limit is $DESC_MAX"; ok=0; }
 
   [ "$ok" -eq 1 ] && pass "skill $dir"
 done

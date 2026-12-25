@@ -1,6 +1,6 @@
 ---
 name: address-review
-description: "The author's side of a code review: takes a list of findings (the «Publish these» list from review-verifier, or a reviewer's raw output marked unverified) plus the branch, decides per finding addressed / declined / clarifying / skipped, applies the smallest fix inside the diff's scope, runs the project's lint and tests on the touched files, commits fix-ups when the pipeline's autonomy mode allows, and returns a per-finding table plus reply drafts for the PR threads. Never posts to GitHub or GitLab and never re-runs the reviewer itself: the orchestrator does both. Activate when the user asks to close, answer or apply review findings; triggers: «закрой замечания ревью», «ответь на ревью», «примени находки», «поправь по ревью», «address the review», «fix what the reviewer found», «apply the review findings», «respond to review comments»."
+description: "The author's side of a code review: decides for each finding addressed, declined, clarifying or skipped, makes the smallest fix, runs lint and tests, drafts replies for the PR threads. Does not post anything and does not re-run the reviewer. Activate on «закрой замечания ревью», «ответь ревьюеру», «поправь по ревью», “address the review”."
 ---
 
 # address-review

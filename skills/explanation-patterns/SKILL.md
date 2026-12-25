@@ -1,6 +1,6 @@
 ---
 name: explanation-patterns
-description: Shapes for delivering information so the reader can follow the reasoning - Minto pyramid and SCQA for a whole document, Context-Action-Result for a narrative, Need-Solution-Result for a proposal (and refuses to invent the need a proposal cannot show in a concrete scenario), What/So-what/Now-what for a paragraph, and mechanism plus failure condition for explaining a defect. Picks the shape by scale and genre, forbids visible scaffolding, and makes the «so what» mandatory for every fact. Language-agnostic, pairs with ru-output-style (which governs Russian wording). Activate when writing or restructuring a report, research summary, incident post-mortem, verdict, recommendation, ADR, meeting plan or backlog rationale - anything where a reader has to follow an argument, and especially when a draft reads as correct but heavy.
+description: "Shapes that make an argument easy to follow: what goes first, where the «so what» stands, how to explain a defect or a proposal. Any language; wording in Russian belongs to ru-output-style. Activate when writing or restructuring a report, summary, post-mortem, verdict, recommendation or ADR, especially when a draft is correct but heavy to read."
 ---
 
 # Explanation Patterns

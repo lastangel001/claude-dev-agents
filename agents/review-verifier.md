@@ -1,6 +1,6 @@
 ---
 name: review-verifier
-description: "Adversarial verifier for review findings. Takes a list of findings from any source — a reviewer agent, a static analyser, a colleague, an earlier session — and tries to REFUTE each one against the code, returning CONFIRMED / REFUTED / UNPROVEN / OVERSTATED with cited evidence. The burden of proof sits on the finding: what cannot be proven is not published as a defect. Use before posting review results to a PR/MR, before filing bugs, and whenever a finding list arrives from a source you cannot fully trust."
+description: "Tries to refute review findings from any source (reviewer agent, static analyser, colleague) against the code and returns CONFIRMED, REFUTED, UNPROVEN or OVERSTATED with evidence. Use before posting findings to a PR/MR, before filing bugs, and when a list looks like false positives. To fix confirmed findings use address-review."
 tools: ["Read", "Grep", "Glob", "Bash"]
 model: opus
 ---

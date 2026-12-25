@@ -1,6 +1,6 @@
 ---
 name: root-cause-investigator
-description: "Read-only investigator of a failure. Takes a symptom — an error text, a stack trace, a log excerpt, a failing test, reproduction steps, the revision and, when known, the time window and what changed — and returns the cause with an evidence chain: the input or state, the code path with file:line, the wrong outcome, and why the guards that exist do not fire. Reproduces first, then ranks hypotheses by the cost of checking them and refutes them one by one; reads git history and diffs between «worked» and «broke», bisects on tests when that is cheaper; runs tests and reproduction scripts but never edits a file. Returns the failing test that reproduces the defect as text, the blast radius, the refuted hypotheses so nobody re-checks them, and what stayed unproven with the experiment that would settle it. «Not reproduced» is a valid verdict; a hypothesis is never reported as a cause. Use for a bug with an unclear cause, a flaky test, a regression after a deploy, a production incident with logs in hand."
+description: "Read-only investigator of a failure with an unclear cause: an error, stack trace, log excerpt, flaky test, regression after a deploy, production incident. Reproduces, refutes hypotheses one by one and returns the cause with an evidence chain, the failing test as text and what stayed unproven. Never edits files."
 tools: ["Read", "Grep", "Glob", "Bash"]
 model: opus
 ---
